@@ -74,6 +74,8 @@ namespace TurnBattle
         readonly List<TargetArrowGraphic> additionalTargetArrows = new List<TargetArrowGraphic>();
         readonly List<TargetArrowGraphic> allyAreaArrows = new List<TargetArrowGraphic>();
         SkillCard selectedAllyCard;
+        BattleDropTarget keyboardTarget;
+        Outline keyboardCardOutline;
         BattleCardDrag hoveredAllyCard, targetingAllyCard;
         RectTransform allySkillInfo;
         Text allySkillName, allySkillDescription;
@@ -457,6 +459,8 @@ namespace TurnBattle
         }
         void Refresh()
         {
+            ClearKeyboardTarget();
+            ClearKeyboardCardOutline();
             HideStatusTooltip(null);
             HideCardHoverPopup();
             damagePreview.Reset();
@@ -649,7 +653,7 @@ namespace TurnBattle
             if (session.Phase != BattlePhase.Player || cardView == null || !session.hand.Contains(cardView.card)) return;
             if (!BattleCardDrag.IsDragging && targetingAllyCard == null)
             {
-                if (selectedAllyCard != null && selectedAllyCard != cardView.card) { selectedAllyCard = null; ClearEnemyActionAllyPreview(); }
+                if (selectedAllyCard != null && selectedAllyCard != cardView.card) { selectedAllyCard = null; ClearKeyboardTarget(); ClearKeyboardCardOutline(); }
             }
             hoveredAllyCard = cardView; UpdateCardFocus(); UpdateAllySkillInfo();
             if (!BattleCardDrag.IsDragging && targetingAllyCard == null) ShowCardHoverPopup(cardView);
@@ -662,6 +666,8 @@ namespace TurnBattle
         public void ToggleAllySkill(SkillCard card)
         {
             if (session.Phase != BattlePhase.Player || card == null || !session.hand.Contains(card)) return;
+            ClearKeyboardTarget();
+            ClearKeyboardCardOutline();
             selectedAllyCard = card;
             UpdateCardFocus(); UpdateAllySkillInfo();
         }
@@ -924,13 +930,90 @@ namespace TurnBattle
         }
         void Update()
         {
+            UpdateKeyboardControls();
             if (selectedAllyCard == null || session == null || session.Phase != BattlePhase.Player || BattleCardDrag.IsDragging || !Input.GetMouseButtonDown(0) || EventSystem.current == null) return;
             var pointer = new PointerEventData(EventSystem.current) { position = Input.mousePosition };
             var hits = new List<RaycastResult>();
             EventSystem.current.RaycastAll(pointer, hits);
             if (hits.Count > 0 && hits[0].gameObject.GetComponentInParent<BattleCardDrag>() != null) return;
+            ClearKeyboardTarget(); ClearKeyboardCardOutline();
             selectedAllyCard = null; hoveredAllyCard = null; ClearEnemyActionAllyPreview();
             HideCardHoverPopup(); UpdateCardFocus(); UpdateAllySkillInfo();
+        }
+        void ClearKeyboardTarget()
+        {
+            if (keyboardTarget != null) keyboardTarget.HideTargetFeedback();
+            keyboardTarget = null;
+            ClearDamagePreview();
+            ClearEnemyActionAllyPreview();
+        }
+        void ClearKeyboardCardOutline()
+        {
+            if (keyboardCardOutline != null) Destroy(keyboardCardOutline);
+            keyboardCardOutline = null;
+        }
+        void UpdateKeyboardControls()
+        {
+            if (session == null || session.Phase != BattlePhase.Player || BattleCardDrag.IsDragging ||
+                (passiveScreen != null && passiveScreen.gameObject.activeInHierarchy) ||
+                (resultScreen != null && resultScreen.gameObject.activeInHierarchy)) return;
+            if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null &&
+                EventSystem.current.currentSelectedGameObject.GetComponent<InputField>() != null) return;
+            int number = -1;
+            for (int i = 0; i < 10; i++)
+                if (Input.GetKeyDown(KeyCode.Alpha0 + i) || Input.GetKeyDown(KeyCode.Keypad0 + i)) { number = i == 0 ? 9 : i - 1; break; }
+            if (number >= 0)
+            {
+                if (selectedAllyCard == null)
+                {
+                    if (number >= session.hand.Count) return;
+                    var card = session.hand[number];
+                    if (!CanDrag(card)) return;
+                    hoveredAllyCard = null;
+                    HideCardHoverPopup();
+                    ToggleAllySkill(card);
+                    foreach (var view in handRoot.GetComponentsInChildren<BattleCardDrag>())
+                        if (view.card == card)
+                        {
+                            keyboardCardOutline = view.gameObject.AddComponent<Outline>();
+                            keyboardCardOutline.effectColor = new Color(1f, .83f, .2f, 1f);
+                            keyboardCardOutline.effectDistance = new Vector2(3f, -3f);
+                            break;
+                        }
+                }
+                else if (number < session.enemies.Count)
+                {
+                    var enemy = session.enemies[number];
+                    if (!enemy.Alive) return;
+                    int next = keyboardTarget != null && keyboardTarget.enemy == enemy
+                        ? (keyboardTarget.action == null ? 0 : enemy.actions.IndexOf(keyboardTarget.action) + 1) : -1;
+                    if (next >= enemy.actions.Count) next = -1;
+                    EnemyAction action = next < 0 ? null : enemy.actions[next];
+                    ClearKeyboardTarget();
+                    keyboardTarget = dropTargets.Find(t => t != null && t.enemy == enemy && t.action == action);
+                    if (keyboardTarget != null)
+                    {
+                        keyboardTarget.ShowTargetFeedback(false, CanPlayOnTarget(selectedAllyCard, keyboardTarget));
+                        UpdateDamagePreview(selectedAllyCard, keyboardTarget);
+                        UpdateEnemyActionAllyPreview(selectedAllyCard, keyboardTarget);
+                    }
+                }
+            }
+            if ((Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space)) &&
+                selectedAllyCard != null && CanPlayOnTarget(selectedAllyCard, keyboardTarget))
+            {
+                var card = selectedAllyCard;
+                var target = keyboardTarget;
+                ClearKeyboardTarget(); ClearKeyboardCardOutline();
+                selectedAllyCard = null;
+                UpdateCardFocus(); UpdateAllySkillInfo();
+                PlayOnTarget(card, target);
+            }
+            if (Input.GetKeyDown(KeyCode.Escape) && selectedAllyCard != null)
+            {
+                ClearKeyboardTarget(); ClearKeyboardCardOutline();
+                selectedAllyCard = null; UpdateCardFocus(); UpdateAllySkillInfo();
+            }
         }
         void LateUpdate()
         {
