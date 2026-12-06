@@ -433,7 +433,10 @@ namespace TurnBattle
             float cellWidth = isAlly ? Mathf.Min(58f, halfWidth * 2f * canvasWidth / 4f) : 58f;
             float cellHeight = cellWidth * (67f / 58f);
             int columns = isAlly ? 4 : Mathf.Clamp(Mathf.FloorToInt(halfWidth * 2f * canvasWidth / cellWidth), 1, 4);
-            var row = Panel(slot, "Statuses", new Vector2(.5f, -.065f), new Vector2(.5f, -.065f));
+            var health = slot.Find("Health background") as RectTransform;
+            if (health == null) return;
+            var row = Panel(health, "Statuses", new Vector2(.5f, 0f), new Vector2(.5f, 0f));
+            row.anchoredPosition = new Vector2(0f, -5f);
             for (int i = 0; i < entries.Count; i++)
             {
                 var entry = entries[i];
@@ -491,7 +494,7 @@ namespace TurnBattle
                 {
                     var allyBody = ImagePanel(slot, "Ally drop target", new Vector2(.05f, .12f), new Vector2(.95f, .70f), Vector2.zero, Vector2.zero, null, new Color(1, 1, 1, 0));
                     var allyTarget = allyBody.gameObject.AddComponent<BattleDropTarget>(); allyTarget.view = this; allyTarget.ally = ally; dropTargets.Add(allyTarget);
-                    var statuses = slot.Find("Statuses"); if (statuses != null) statuses.SetAsLastSibling();
+                    var health = slot.Find("Health background"); if (health != null) health.SetAsLastSibling();
                 }
             }
             for (int i = 0; i < session.enemies.Count; i++)
