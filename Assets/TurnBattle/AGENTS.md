@@ -1,0 +1,3 @@
+# Character artwork and animation
+
+For newly added characters, follow Isein's 2D character workflow: use individually editable PSB layers with sufficient artwork behind overlaps, configure the shared skeleton, sprite meshes and weights in Unity's Skinning Editor, and use the imported skinned rig for in-game animation. Keep weapon layers independently editable and connect them to the appropriate hand or bone. Check the rendered ordering of the actual moving layers during each action, including any foreground presentation changes. Validate the rig in Unity and inspect the resulting poses in the game before calling the work complete. Do not substitute a single flat sprite or a runtime-only rig for editable Skinning Editor data.

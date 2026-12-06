@@ -1,0 +1,312 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c6e3d00487a4f0d9b8b110000000002, type: 3}
+  m_Name: Example Encounter
+  m_EditorClassIdentifier:
+  allies:
+  - name: 마법사
+    role: 2
+    maxHealth: 30
+    level: 1
+    experience: 0
+    passives: []
+    portrait: {fileID: 21300000, guid: 5800dbfff89b4e1298b76a2d02116e05, type: 3}
+    prepareSprite: {fileID: 21300000, guid: 8bd23e1f548f43acbaf8a324d56f1d6f, type: 3}
+    attackSprite: {fileID: 21300000, guid: 3cfeb34d22fa43b29fe7490075a2d6a0, type: 3}
+    skills:
+    - name: 전격
+      manaCost: 1
+      fallbackSkillTag: 6
+      tag: 4
+      description: 마나 1을 소모한다. 7의 피해를 준다. 추가로 해당 적의 모든 스킬 슬롯에 7의 피해를 가한다.
+      damage: 7
+      damageToAllTargetActions: 7
+      icon: {fileID: 0}
+    - name: 화염구
+      manaCost: 1
+      fallbackSkillTag: 6
+      tag: 5
+      description: 마나 1을 소모한다. 5의 피해를 준다. 추가로 5의 광역 피해를 가하고 모든 적에게 화상 6을 부여한다.
+      damage: 5
+      additionalAreaDamage: 5
+      statusApplications:
+      - kind: 0
+        target: 1
+        amount: 6
+      icon: {fileID: 0}
+    - name: 화염구
+      manaCost: 1
+      fallbackSkillTag: 6
+      tag: 5
+      description: 마나 1을 소모한다. 5의 피해를 준다. 추가로 5의 광역 피해를 가하고 모든 적에게 화상 6을 부여한다.
+      damage: 5
+      additionalAreaDamage: 5
+      statusApplications:
+      - kind: 0
+        target: 1
+        amount: 6
+      icon: {fileID: 0}
+    - name: 지팡이 치기
+      manaGain: 1
+      tag: 6
+      description: 5의 피해를 주고 마나 1을 얻는다.
+      damage: 5
+      icon: {fileID: 0}
+    - name: 지팡이 치기
+      manaGain: 1
+      tag: 6
+      description: 5의 피해를 주고 마나 1을 얻는다.
+      damage: 5
+      icon: {fileID: 0}
+    - name: 지팡이 치기
+      manaGain: 1
+      tag: 6
+      description: 5의 피해를 주고 마나 1을 얻는다.
+      damage: 5
+      icon: {fileID: 0}
+  - name: 마검사
+    role: 3
+    maxHealth: 30
+    level: 1
+    experience: 0
+    passives: []
+    portrait: {fileID: 21300000, guid: a4eebaa11caf4592a5f9ea9c112c93c3, type: 3}
+    prepareSprite: {fileID: 21300000, guid: 69b67578b6bc49f48ca82de5afe906a5, type: 3}
+    attackSprite: {fileID: 21300000, guid: b49a5b3b708d4b228361a46afc13ceec, type: 3}
+    skills:
+    - name: 마법 부여(불)
+      description: 불 부여가 유지되는 동안 힘 2를 얻고 배기에 화상 3을 부여한다. 적에게 사용하면 배기로 발동한다.
+      damage: 0
+      kind: 2
+      relatedSkills:
+      - tag: 7
+      relatedStatuses:
+      - kind: 0
+      icon: {fileID: 0}
+    - name: 마법 부여(불)
+      description: 불 부여가 유지되는 동안 힘 2를 얻고 배기에 화상 3을 부여한다. 적에게 사용하면 배기로 발동한다.
+      damage: 0
+      kind: 2
+      relatedSkills:
+      - tag: 7
+      relatedStatuses:
+      - kind: 0
+      icon: {fileID: 0}
+    - name: 마법 부여(물)
+      description: 배기 스킬이 광역 피해를 가한다. 적에게 사용하면 배기로 발동한다.
+      damage: 0
+      kind: 3
+      relatedSkills:
+      - tag: 7
+      icon: {fileID: 0}
+    - name: 마법 부여(물)
+      description: 배기 스킬이 광역 피해를 가한다. 적에게 사용하면 배기로 발동한다.
+      damage: 0
+      kind: 3
+      relatedSkills:
+      - tag: 7
+      icon: {fileID: 0}
+    - name: 배기
+      tag: 7
+      description: 적에게 6의 피해를 가한다.
+      damage: 6
+      kind: 1
+      icon: {fileID: 0}
+    - name: 배기
+      tag: 7
+      description: 적에게 6의 피해를 가한다.
+      damage: 6
+      kind: 1
+      icon: {fileID: 0}
+  - name: 기사
+    role: 4
+    maxHealth: 30
+    level: 1
+    experience: 0
+    passives: []
+    portrait: {fileID: 21300000, guid: c446bceeb9a8407b97d39a5d83febac9, type: 3}
+    prepareSprite: {fileID: 21300000, guid: d953aac4e8b042b882e1f2cd61bdba91, type: 3}
+    attackSprite: {fileID: 21300000, guid: 2f02cfc98038423ab83160c54a1d19c5, type: 3}
+    skills:
+    - name: 기사의 일격
+      tag: 8
+      description: 10의 피해를 가한다. 적 기술을 파괴하면 해당 적 본체에 추가 피해 5를 가한다.
+      damage: 10
+      bodyDamageOnActionBreak: 5
+      relatedSkills:
+      - tag: 8
+      icon: {fileID: 0}
+    - name: 격돌
+      tag: 9
+      description: 7의 피해를 가한다. 자신을 대상으로 하는 스킬에 사용 시 추가로 7의 피해를 가한다.
+      damage: 7
+      bonusAgainstOwnTargetingActions: 7
+      icon: {fileID: 0}
+    - name: 격돌
+      tag: 9
+      description: 7의 피해를 가한다. 자신을 대상으로 하는 스킬에 사용 시 추가로 7의 피해를 가한다.
+      damage: 7
+      bonusAgainstOwnTargetingActions: 7
+      icon: {fileID: 0}
+    - name: 배기
+      tag: 7
+      description: 적에게 6의 피해를 가한다.
+      damage: 6
+      icon: {fileID: 0}
+    - name: 배기
+      tag: 7
+      description: 적에게 6의 피해를 가한다.
+      damage: 6
+      icon: {fileID: 0}
+    - name: 배기
+      tag: 7
+      description: 적에게 6의 피해를 가한다.
+      damage: 6
+      icon: {fileID: 0}
+  - name: 백마법사
+    role: 5
+    maxHealth: 30
+    level: 1
+    experience: 0
+    passives: []
+    portrait: {fileID: 21300000, guid: 3c8d5fab885c4e399b1e9dfba9f8868c, type: 3}
+    prepareSprite: {fileID: 0}
+    attackSprite: {fileID: 0}
+    skills:
+    - name: 가속마법
+      manaCost: 1
+      fallbackSkillTag: 6
+      description: 마나 1을 소모한다. 아군의 스킬을 무작위로 2장 뽑는다.
+      damage: 0
+      kind: 4
+      supportValue: 2
+      icon: {fileID: 0}
+    - name: 회복마법
+      manaCost: 1
+      fallbackSkillTag: 6
+      description: 마나 1을 소모한다. 아군의 체력을 6 회복한다.
+      damage: 0
+      kind: 5
+      supportValue: 6
+      icon: {fileID: 0}
+    - name: 회복마법
+      manaCost: 1
+      fallbackSkillTag: 6
+      description: 마나 1을 소모한다. 아군의 체력을 6 회복한다.
+      damage: 0
+      kind: 5
+      supportValue: 6
+      icon: {fileID: 0}
+    - name: 지팡이 치기
+      manaGain: 1
+      tag: 6
+      description: 5의 피해를 주고 마나 1을 얻는다.
+      damage: 5
+      icon: {fileID: 0}
+    - name: 지팡이 치기
+      manaGain: 1
+      tag: 6
+      description: 5의 피해를 주고 마나 1을 얻는다.
+      damage: 5
+      icon: {fileID: 0}
+    - name: 지팡이 치기
+      manaGain: 1
+      tag: 6
+      description: 5의 피해를 주고 마나 1을 얻는다.
+      damage: 5
+      icon: {fileID: 0}
+  enemies:
+  - name: Enemy 1
+    description: 아군을 공격하며 체력이 줄면 강력한 공격을 준비합니다.
+    maxHealth: 28
+    portrait: {fileID: 21300000, guid: 6851bde63a44472c8e9ae77cc53df543, type: 3}
+    rules:
+    - maximumHealthRatio: 1
+      firstTurn: 1
+      everyTurns: 1
+      count: 1
+      skill:
+        name: Attack
+        description: Attacks one ally.
+        health: 5
+        icon: {fileID: 0}
+    - maximumHealthRatio: 0.5
+      firstTurn: 1
+      everyTurns: 1
+      count: 1
+      skill:
+        name: Fury
+        description: A powerful attack used when wounded.
+        health: 8
+        icon: {fileID: 0}
+  - name: Enemy 2
+    description: 아군을 공격하며 체력이 줄면 강력한 공격을 준비합니다.
+    maxHealth: 33
+    portrait: {fileID: 21300000, guid: 26f30abb9c4a4a5ca9286f19569628ce, type: 3}
+    rules:
+    - maximumHealthRatio: 1
+      firstTurn: 1
+      everyTurns: 1
+      count: 1
+      skill:
+        name: Attack
+        description: Attacks one ally.
+        health: 6
+        icon: {fileID: 0}
+    - maximumHealthRatio: 0.5
+      firstTurn: 1
+      everyTurns: 1
+      count: 1
+      skill:
+        name: Fury
+        description: A powerful attack used when wounded.
+        health: 8
+        icon: {fileID: 0}
+  - name: Enemy 3
+    description: 한 명 또는 모든 아군을 공격하며 체력이 줄면 강력한 공격을 준비합니다.
+    maxHealth: 38
+    portrait: {fileID: 21300000, guid: d720441a3b1d4d12b0b2817728cc8369, type: 3}
+    rules:
+    - maximumHealthRatio: 1
+      firstTurn: 1
+      everyTurns: 1
+      count: 1
+      skill:
+        name: Attack
+        description: Attacks one ally.
+        health: 7
+        icon: {fileID: 0}
+    - maximumHealthRatio: 1
+      firstTurn: 1
+      everyTurns: 1
+      count: 1
+      skill:
+        name: Sweep
+        description: Attacks all allies.
+        health: 5
+        targetMode: 1
+        icon: {fileID: 0}
+    - maximumHealthRatio: 0.5
+      firstTurn: 1
+      everyTurns: 1
+      count: 1
+      skill:
+        name: Fury
+        description: A powerful attack used when wounded.
+        health: 8
+        icon: {fileID: 0}
+
+
+
+
+
+
