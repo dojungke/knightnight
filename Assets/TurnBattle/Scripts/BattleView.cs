@@ -377,7 +377,9 @@ namespace TurnBattle
             for (int i = 0; i < session.enemies.Count; i++)
             {
                 var data = session.enemies[i].definition;
-                enemyActors.Add(BattleActor.Create(transform, battleCamera, Position(i, session.enemies.Count, true), data.battlePrefab, data.portrait, new Color(.85f, .40f, .30f), data.name, 3f, session.enemies.Count > 1 ? BattleFormation.HalfWidth(session.enemies.Count, true) * 2f : 0f));
+                var actor = BattleActor.Create(transform, battleCamera, Position(i, session.enemies.Count, true), data.battlePrefab, data.portrait, new Color(.85f, .40f, .30f), data.name, 3f, session.enemies.Count > 1 ? BattleFormation.HalfWidth(session.enemies.Count, true) * 2f : 0f);
+                actor.ReverseFacing();
+                enemyActors.Add(actor);
             }
         }
         RectTransform ActorOverlay(RectTransform parent, Vector2 pos, float halfWidth)
@@ -1036,6 +1038,17 @@ namespace TurnBattle
                 Vector3 point = battleCamera.WorldToViewportPoint(enemyActors[i].VisualWorldPosition);
                 enemyOverlays[i].anchorMin = new Vector2(point.x - halfWidth, point.y - .105f);
                 enemyOverlays[i].anchorMax = new Vector2(point.x + halfWidth, point.y + .16f);
+                if (i < session.enemies.Count && session.enemies[i].definition.name == "숲마족" && enemyActors[i].TryGetVisualBounds(out var bounds))
+                {
+                    var health = enemyOverlays[i].Find("Health background") as RectTransform;
+                    if (health != null)
+                    {
+                        float bottom = battleCamera.WorldToViewportPoint(bounds.min).y;
+                        float topAnchor = (bottom - .01f - (point.y - .105f)) / .265f;
+                        health.anchorMin = new Vector2(.04f, topAnchor - .085f);
+                        health.anchorMax = new Vector2(.96f, topAnchor);
+                    }
+                }
             }
         }
         void UpdateEnemyTargetArrow()
