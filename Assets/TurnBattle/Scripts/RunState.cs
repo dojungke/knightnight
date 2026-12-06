@@ -147,7 +147,7 @@ namespace TurnBattle
         }
         public bool SwapWeapons(AllyState first, AllyState second)
         {
-            if ((Stage != RunStage.Map && Stage != RunStage.Battle) || first == null || second == null || first == second || !party.Contains(first) || !party.Contains(second) || (first.Weapon == null && second.Weapon == null)) return false;
+            if (Stage != RunStage.Map || first == null || second == null || first == second || !party.Contains(first) || !party.Contains(second) || (first.Weapon == null && second.Weapon == null)) return false;
             var firstWeapon = first.Weapon; var secondWeapon = second.Weapon;
             first.SetEquipment(EquipmentSlot.Weapon, secondWeapon); second.SetEquipment(EquipmentSlot.Weapon, firstWeapon);
             Changed?.Invoke(); return true;

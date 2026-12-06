@@ -83,9 +83,9 @@ namespace TurnBattle
             var gearLayout = gear.gameObject.AddComponent<HorizontalLayoutGroup>(); gearLayout.spacing = 12;
             gearLayout.childControlWidth = true; gearLayout.childControlHeight = true;
             gearLayout.childForceExpandWidth = false; gearLayout.childForceExpandHeight = false;
-            AddHoverButton(gear, "무기  ·  " + (ally.Weapon == null ? "없음" : ally.Weapon.name), (ally.Weapon == null ? "무기가 없습니다." : ally.Weapon.Effect) + (run != null ? "\n클릭하여 장비 변경" : ""), run == null ? (Action)null : () => { equipmentSelection = equipmentSelection == EquipmentSlot.Weapon ? (EquipmentSlot?)null : EquipmentSlot.Weapon; Select(ally); });
+            AddHoverButton(gear, "무기  ·  " + (ally.Weapon == null ? "없음" : ally.Weapon.name), (ally.Weapon == null ? "무기가 없습니다." : ally.Weapon.Effect) + (run != null && run.Stage == RunStage.Map ? "\n클릭하여 장비 변경" : ""), run == null || run.Stage != RunStage.Map ? (Action)null : () => { equipmentSelection = equipmentSelection == EquipmentSlot.Weapon ? (EquipmentSlot?)null : EquipmentSlot.Weapon; Select(ally); });
             AddHoverButton(gear, "방어구  ·  " + (ally.Armor == null ? "없음" : ally.Armor.name), (ally.Armor == null ? "장착한 방어구가 없습니다." : ally.Armor.Effect) + (run != null && run.Stage == RunStage.Map ? "\n클릭하여 변경" : ""), run == null || run.Stage != RunStage.Map ? (Action)null : () => { equipmentSelection = equipmentSelection == EquipmentSlot.Armor ? (EquipmentSlot?)null : EquipmentSlot.Armor; Select(ally); });
-            if (run != null && equipmentSelection.HasValue)
+            if (run != null && run.Stage == RunStage.Map && equipmentSelection.HasValue)
             {
                 var slot = equipmentSelection.Value;
                 if (slot == EquipmentSlot.Weapon)
