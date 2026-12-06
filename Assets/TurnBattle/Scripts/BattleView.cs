@@ -378,7 +378,6 @@ namespace TurnBattle
             {
                 var data = session.enemies[i].definition;
                 var actor = BattleActor.Create(transform, battleCamera, Position(i, session.enemies.Count, true), data.battlePrefab, data.portrait, new Color(.85f, .40f, .30f), data.name, 3f, session.enemies.Count > 1 ? BattleFormation.HalfWidth(session.enemies.Count, true) * 2f : 0f);
-                actor.ReverseFacing();
                 enemyActors.Add(actor);
             }
         }

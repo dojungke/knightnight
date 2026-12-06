@@ -102,11 +102,6 @@ namespace TurnBattle
             }
         }
         public void SetSkillPresentation(bool active) { presentingCast = active; }
-        public void ReverseFacing()
-        {
-            visualBaseScale.x = -visualBaseScale.x;
-            UpdatePose();
-        }
         public void SetFormationOffset(Vector3 offset)
         {
             formationOffset = offset;
