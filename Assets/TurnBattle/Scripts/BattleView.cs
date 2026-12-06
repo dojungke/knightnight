@@ -478,7 +478,7 @@ namespace TurnBattle
             HideEnemyTargetArrows();
             Clear(alliesRoot); Clear(enemiesRoot); Clear(handRoot);
             allyOverlays.Clear(); enemyOverlays.Clear();
-            status.text = "CHAPTER " + run.Chapter + " / " + RunState.ChapterCount + "    |    " + (session.Phase == BattlePhase.Won ? "VICTORY" : session.Phase == BattlePhase.Lost ? "DEFEAT" : session.Phase == BattlePhase.Enemy ? "적 행동 중" : session.Phase == BattlePhase.Resolving ? "스킬 사용 중" : "TURN " + session.Turn + "    |    카드를 드래그해 대상을 선택하세요");
+            status.text = "CHAPTER " + run.Chapter + " / " + RunState.ChapterCount + "    |    " + (session.Phase == BattlePhase.Won ? "VICTORY" : session.Phase == BattlePhase.Lost ? "DEFEAT" : session.Phase == BattlePhase.Enemy ? "적 행동 중" : session.Phase == BattlePhase.Resolving ? "스킬 사용 중" : "TURN " + session.Turn);
             endButton.interactable = session.Phase == BattlePhase.Player;
             rosterButton.interactable = session.Phase == BattlePhase.Player;
             for (int i = 0; i < session.allies.Count; i++)
